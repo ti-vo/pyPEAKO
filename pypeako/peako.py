@@ -14,7 +14,6 @@ import multiprocessing as mp
 import matplotlib
 import matplotlib.pyplot as plt
 from pypeako import utils
-from sklearn.model_selection import KFold
 from pathlib import Path
 
 
@@ -829,6 +828,7 @@ class Peako(object):
                 # k is set
                 # split the training data into k subsets and use one as a testing set
 
+                from sklearn.model_selection import KFold  # only needed here
                 cv = KFold(n_splits=self.k, random_state=42, shuffle=True)
                 marked_peaks_index = []
                 validation_index = []
